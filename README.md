@@ -25,15 +25,15 @@ MyCATTLESは、必要に応じて代替情報を生成し、サービスごと�
 
 ## ダウンロード
 
-Windows x64 版 v0.2.4 を公開しました。画面の案内と登録済み項目の編集を改善しました。Chrome拡張 MyCATTLES Bridge v1.1.1 では、アイコンとフォーム連携画面を見直しました。
+現在の配布版は、Windows x64 アプリ **v0.2.5** と Chrome拡張 **MyCATTLES Bridge v1.1.2** です。ログイン自動入力と提供履歴を利用する場合は、アプリと拡張機能の両方を更新してください。
 
 [最新版をダウンロードする（GitHub Releases）](https://github.com/tillshift/MyCATTLES-Releases/releases/latest)
 
 | 配布ファイル | 内容 |
 |---|---|
-| [MyCATTLES-Setup-0.2.4-win-x64.exe](https://github.com/tillshift/MyCATTLES-Releases/releases/download/v0.2.4/MyCATTLES-Setup-0.2.4-win-x64.exe) | Windows x64 版インストーラー |
-| [MyCATTLES-Bridge-1.1.1-WebStore.zip](https://github.com/tillshift/MyCATTLES-Releases/releases/download/v0.2.4/MyCATTLES-Bridge-1.1.1-WebStore.zip) | Chrome拡張 v1.1.1 の手動導入用ZIP |
-| [SHA256SUMS.txt](https://github.com/tillshift/MyCATTLES-Releases/releases/download/v0.2.4/SHA256SUMS.txt) | Windowsインストーラーの整合性確認用 |
+| [MyCATTLES-Setup-0.2.5-win-x64.exe](https://github.com/tillshift/MyCATTLES-Releases/releases/download/v0.2.5/MyCATTLES-Setup-0.2.5-win-x64.exe) | Windows x64 版インストーラー |
+| [MyCATTLES-Chrome-1.1.2.zip](https://github.com/tillshift/MyCATTLES-Releases/releases/download/v0.2.5/MyCATTLES-Chrome-1.1.2.zip) | Chrome拡張 v1.1.2 の手動導入用ZIP |
+| [SHA256SUMS.txt](https://github.com/tillshift/MyCATTLES-Releases/releases/download/v0.2.5/SHA256SUMS.txt) | Windowsインストーラーの整合性確認用 |
 
 Windowsアプリ単体でも利用できます。ブラウザとのフォーム連携機能を利用する場合は、Chrome拡張機能も導入してください。
 
@@ -57,13 +57,18 @@ Windows アプリでサービスやアカウントごとに TOTP の設定を管
 
 ### Chrome拡張機能との連携
 
-Webページのフォームを解析し、MyCATTLESとの情報連携を支援します。
+MyCATTLES Bridgeは「フォーム連携」と「ログイン自動入力」の2つのタブで操作できます。
 
-- フォームの入力項目を取得
-- アプリ側で登録情報の候補を生成
-- 対応するフォーム項目への入力を支援
+- **フォーム連携**：表示中のページの入力欄やTOTP設定用QRコードを解析できます。入力済みの情報をアプリに取り込んだり、アプリで選んだ値をフォームに反映したりできます。サイトへの登録や変更の確定は、利用者がサイト上で行います。
+- **ログイン自動入力**：アプリで「提供情報」に指定したログインIDやパスワードを、登録サービスに対応するログイン画面の空欄に入力します。候補が複数ある場合は、使うアカウントを選べます。IDとパスワードが別画面の場合は、同じタブでID画面から進んでください。
+- **ログイン・次への自動押下**：初期設定はOFFです。ONにすると、入力後に対象ボタンを特定できた場合に押します。同意を伴うボタンは利用者が操作します。
 
-※ Webサイトの構造によっては、一部項目の検出や自動入力に対応できない場合があります。
+Webサイトの構造によっては、検出や入力の一部ができない場合があります。
+
+### 提供履歴
+
+Windowsアプリで、アドオンに提供した項目や、アプリのロック中に提供を停止した項目を確認できます。履歴に記録するのは、アプリからアドオンへの提供結果です。認証情報の実値や、サイトでのログインの成否は記録しません。保持期間と最大件数は「設定 → セキュリティとプライバシー」で変更できます。
+
 
 ---
 
@@ -72,7 +77,7 @@ Webページのフォームを解析し、MyCATTLESとの情報連携を支援�
 ### 1. Windowsアプリのインストール
 
 1. [最新版のリリースページ](https://github.com/tillshift/MyCATTLES-Releases/releases/latest)を開きます。
-2. `MyCATTLES-Setup-0.2.4-win-x64.exe` をダウンロードします。
+2. `MyCATTLES-Setup-0.2.5-win-x64.exe` をダウンロードします。
 3. インストーラーを実行します。
 4. 画面の案内に従ってインストールします。
 
@@ -82,7 +87,7 @@ Webページのフォームを解析し、MyCATTLESとの情報連携を支援�
 
 ZIP から手動で導入する場合は、以下の手順に従ってください。
 
-1. `MyCATTLES-Bridge-1.1.1-WebStore.zip` をダウンロードして展開します。
+1. `MyCATTLES-Chrome-1.1.2.zip` をダウンロードして展開します。
 2. Chromeで `chrome://extensions/` を開きます。
 3. 「デベロッパーモード」を有効にします。
 4. 「パッケージ化されていない拡張機能を読み込む」を選択します。
@@ -98,7 +103,7 @@ ZIP から手動で導入する場合は、以下の手順に従ってくださ�
 
 Chrome拡張機能の詳細画面からIDを確認できます。
 
-詳しい導入手順や注意事項については、[v0.2.4のリリースノート](https://github.com/tillshift/MyCATTLES-Releases/releases/tag/v0.2.4)をご覧ください。
+詳しい導入手順や注意事項については、[v0.2.5のリリースノート](https://github.com/tillshift/MyCATTLES-Releases/releases/tag/v0.2.5)をご覧ください。
 
 ---
 
@@ -163,7 +168,7 @@ MyCATTLES is a Windows application designed to help users generate and manage di
 
 Its goal is to reduce unnecessary sharing and reuse of personal information while giving users greater control over what they provide to each service.
 
-The current release supports Windows x64, with optional Google Chrome extension integration for web form assistance.
+The current release includes MyCATTLES v0.2.5 for Windows x64 and MyCATTLES Bridge v1.1.2 for Google Chrome. The optional extension supports web form assistance and login autofill for credentials you select in the Windows app. When several accounts match, you choose which one to use. The Windows app also shows which items were provided to the extension. Automatic clicking of sign-in or next buttons is off by default.
 
 **[Download the latest release](https://github.com/tillshift/MyCATTLES-Releases/releases/latest)**
 
